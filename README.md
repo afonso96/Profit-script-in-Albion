@@ -1,56 +1,66 @@
-# 🤖 Albion Online - Bot de Lucro de Mercado
+# 🤖 Albion Online - Market Arbitrage Bot
 
-Olá! Seja muito bem-vindo(a)! 👋
-Este é um robozinho inteligente (Bot) que varre o mercado do jogo **Albion Online** para você. Ele compara os preços dos itens em várias cidades e, se encontrar algum item que dê muito lucro para comprar e revender, ele te avisa na hora com uma mensagem linda no seu **Discord**!
+Hello! Welcome! 👋
+This is a smart little robot (Bot) that scans the **Albion Online** market for you. It compares item prices across different cities and, if it finds any item that yields a high profit by buying low and selling high, it alerts you instantly with a beautiful message on your **Discord**!
 
-O projeto foi feito em **Rust**, uma linguagem super rápida e segura.
-
----
-
-## 🗺️ O que este Bot faz?
-
-1. **Olha o Mercado:** Ele viaja pela internet e pega a lista de preços do Albion.
-2. **Faz as Contas:** Ele calcula se a diferença entre o preço de venda e o de compra dá o lucro que você escolheu.
-3. **Te Avisa:** Se der lucro, ele te manda um alerta piscando no Discord!
-4. **Descansa:** Ele espera 5 minutos e faz tudo de novo, sozinho.
+This project was built from scratch using **Rust**, a lightning-fast and memory-safe programming language.
 
 ---
 
-## 🚀 Como Preparar o seu Computador (Passo a Passo do Zero)
+## 🗺️ What does this Bot do?
 
-Não importa se você nunca programou antes! Siga esses passos como se fossem as instruções de um jogo de blocos:
+1. **Scans the Market:** It reaches out to the web and fetches the latest live price list from Albion.
+2. **Does the Math:** It calculates whether the difference between the minimum sell price and maximum buy price meets your profit goals.
+3. **Alerts You:** If it finds a profitable opportunity, it sends a neat, highlighted message directly to your Discord!
+4. **Rests:** It waits for 5 minutes and then does everything all over again, completely on autopilot.
 
-### Passo 1: Instalar o Rust (O motor do Bot)
+---
 
-O Rust é o programa que faz o nosso robô ganhar vida.
+## 🚀 How to Set Up Your Computer (Step-by-Step From Scratch)
 
-- **No Windows:** 1. Baixe o instalador clicando aqui: [rustup-init.exe](https://win.rustup.rs/). 2. Abra o arquivo que você baixou e aperte a tecla `1` e depois o `Enter`.
-- **No Mac ou Linux:**
-  1. Abra o seu Terminal e cole este comando, depois aperte `Enter`:
+It doesn't matter if you have never coded before! Just follow these simple steps as if you were following building-block instructions:
+
+### Step 1: Install Rust (The Bot's Engine)
+Rust is the core program that gives life to our robot.
+* **On Windows:** 1. Download the installer by clicking here: [rustup-init.exe](https://win.rustup.rs/).
+  2. Open the downloaded file, type `1` and hit `Enter`.
+* **On Mac or Linux:**
+  1. Open your Terminal, paste the following command, and hit `Enter`:
      ```bash
      curl --proto '=https' --tlsv1.2 -sSf [https://sh.rustup.rs](https://sh.rustup.rs) | sh
      ```
 
-### Passo 2: Criar o seu Webhook no Discord (Para onde o Bot vai falar)
-
-Precisamos de um canal no Discord para o robô mandar as mensagens.
-
-1. Abra o seu aplicativo do Discord.
-2. Entre em um servidor onde você manda (ou crie um servidor novo só para você).
-3. Clique na **Engrenagem** (Configurações) ao lado do nome de um canal de texto.
-4. Vá em **Integrações** (Integrations) e clique em **Webhooks**.
-5. Clique em **Criar Webhook** (New Webhook).
-6. Escolha um nome bonito para o seu robô e clique em **Copiar URL do Webhook** (Copy Webhook URL). Guarde esse link!
+### Step 2: Create a Discord Webhook (Where the Bot will talk)
+We need a dedicated channel on Discord for the robot to send its alerts.
+1. Open your Discord app.
+2. Go into a server where you have permissions (or create a new server just for yourself).
+3. Click on the **Gear icon** (Settings) next to the text channel's name.
+4. Go to **Integrations** and click on **Webhooks**.
+5. Click on **New Webhook**.
+6. Choose a cool name for your robot and click on **Copy Webhook URL**. Keep this link handy!
 
 ---
 
-## 🛠️ Configurando o Bot (Super Fácil!)
+## 🛠️ Configuring the Bot (Super Easy!)
 
-O robô já vem configurado para vigiar os itens mais vendidos do Albion (como Bolsas, Capas, Montarias e Armas) com um lucro excelente de 40%! Você só precisa dar uma informação para ele:
+The robot comes pre-configured out of the box to monitor the most highly-traded items in Albion (such as Bags, Capes, Mounts, and Weapons) looking for a solid 40% profit! You only need to provide one single piece of information:
 
-1. Na pasta do projeto, procure o arquivo chamado `.env`.
-2. Abra ele com o Bloco de Notas.
-3. Apague o texto `COLE_SEU_LINK_DO_DISCORD_AQUI` e cole o link do seu Webhook do Discord.
-4. Salve e feche o arquivo.
+1. Inside the project folder, look for a file named `.env`.
+2. Open it using Notepad or any text editor.
+3. Erase the text `COLE_SEU_LINK_DO_DISCORD_AQUI` or `PASTE_YOUR_DISCORD_LINK_HERE` and paste your Discord Webhook URL.
+4. Save and close the file.
 
-Pronto! Você não precisa mexer em mais nada. O robô já sabe exatamente o que fazer.
+```env
+# =========================================================================
+# 🤖 ALBION BOT CONFIGURATION
+# =========================================================================
+
+# 1. MANDATORY: Paste your Discord Webhook URL link here:
+DISCORD_WEBHOOK_URL=[https://discord.com/api/webhooks/123456/abcdefg](https://discord.com/api/webhooks/123456/abcdefg)
+
+# 2. MONITORED ITEMS: Highly-traded T3 and T4 items are pre-configured!
+# (Bags, Capes, Oxen, Horses, Swords, Axes, Firestaffs, and Armor Sets)
+MONITOR_ITEMS=T3_BAG,T4_BAG,T3_CAPE,T4_CAPE,T3_MOUNT_OX,T4_MOUNT_OX,T3_MOUNT_HORSE,T4_MOUNT_HORSE,T3_MAIN_SWORD,T4_MAIN_SWORD,T3_MAIN_AXE,T4_MAIN_AXE,T3_MAIN_FIRESTAFF,T4_MAIN_FIRESTAFF,T3_ARMOR_PLATE_SET1,T4_ARMOR_PLATE_SET1,T3_ARMOR_LEATHER_SET1,T4_ARMOR_LEATHER_SET1,T3_ARMOR_CLOTH_SET1,T4_ARMOR_CLOTH_SET1
+
+# 3. MINIMUM PROFIT: Pre-configured at 40% so you can make plenty of silver!
+MIN_PROFIT_PERCENTAGE=40.0
